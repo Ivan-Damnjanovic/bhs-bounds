@@ -88,7 +88,7 @@ def verify_counterexample(cell_sizes, quotient_matrix, expression_index):
             diff = QQ((mu_lower_bound - 2) ** 2 - (right_hand_expression - 2) ** 2)
 
         assert diff > 1
-    
+
     # Print out the expression index, the cell sizes, the computed lower bound on the Laplacian
     # spectral radius, and the greatest right-hand side expression.
     print(f"Bound: {expression_index}")
