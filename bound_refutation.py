@@ -75,7 +75,7 @@ def verify_counterexample(cell_sizes, quotient_matrix, expression_index):
     # Find a good enough lower bound on the Laplacian spectral radius using the built-in real root
     # isolation algorithm.
     quotient_laplacian = diagonal_matrix(ZZ, d_values) - quotient_matrix
-    roots = real_roots(quotient_laplacian.charpoly(), max_diameter=0.0001)
+    roots = real_roots(quotient_laplacian.charpoly(), max_diameter=0.000001)
     mu_lower_bound = roots[-1][0][0]
 
     # Verify that the computed lower bound on the Laplacian spectral radius is greater than all the
@@ -88,6 +88,13 @@ def verify_counterexample(cell_sizes, quotient_matrix, expression_index):
             diff = QQ((mu_lower_bound - 2) ** 2 - (right_hand_expression - 2) ** 2)
 
         assert diff > 1
+    
+    # Print out the expression index, the cell sizes, the computed lower bound on the Laplacian
+    # spectral radius, and the greatest right-hand side expression.
+    print(f"Bound: {expression_index}")
+    print(f"\tCell sizes:    {cell_sizes}")
+    print(f"\t\\mu(G) \\ge:    {float(mu_lower_bound):.8f}")
+    print(f"\tBound value:   {float(max(right_hand_expressions)):.8f}")
 
 
 def refute_bound_11():
